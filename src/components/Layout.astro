@@ -20,7 +20,7 @@ interface Props {
 
 const {
   title = "Agado Dev - Kevin Pennarun",
-  description = "Portfolio et blog de Kevin Pennarun - Développeur web passionné",
+  description = getTranslations("fr").seo.defaultDescription,
   lang = "fr",
   image = "/images/og-default.png",
   type = "website",
@@ -59,6 +59,8 @@ const imageURL = image.startsWith("http")
                 ? "dark"
                 : "light";
           document.documentElement.classList.toggle("dark", theme === "dark");
+          // Gates JS-only effects (scroll reveal) so content stays visible without scripts
+          document.documentElement.classList.add("js");
           window.__theme = theme;
           // Absent on the first run (meta comes later in <head>); DarkModeSwitch sets it then
           var meta = document.querySelector('meta[name="theme-color"]');
@@ -77,19 +79,17 @@ const imageURL = image.startsWith("http")
     <!-- Client-side language detection for SSG (FR-031) -->
     <script is:inline>
       (function () {
-        var p = window.location.pathname;
-        if (p !== "/" && p !== "/en" && p !== "/en/") return;
+        // Only the unprefixed root is negotiable: an explicit /en URL keeps its language
+        if (window.location.pathname !== "/") return;
         var c = ("; " + document.cookie).split("; locale=");
         var cl = c.length === 2 ? c.pop().split(";").shift() : null;
         var bl = (navigator.language || "").split("-")[0].toLowerCase();
-        var tl = cl || (bl === "en" ? "en" : "fr");
-        var cur = p.startsWith("/en") ? "en" : "fr";
-        if (tl !== cur) {
-          if (!cl)
-            document.cookie =
-              "locale=" + tl + "; path=/; max-age=2592000; SameSite=Lax";
-          window.location.replace(tl === "fr" ? "/" : "/en");
-        }
+        if ((cl || bl) !== "en") return;
+        if (!cl)
+          document.cookie = "locale=en; path=/; max-age=2592000; SameSite=Lax";
+        window.location.replace(
+          "/en" + window.location.search + window.location.hash,
+        );
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

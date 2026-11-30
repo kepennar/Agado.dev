@@ -41,12 +41,12 @@ let highlighterInstance: Highlighter | null = null;
 
 /**
  * Get or create the Shiki highlighter instance
- * Uses vitesse themes for light and dark modes
+ * Light and dark themes for dual-theme code blocks
  */
 async function getHighlighter(): Promise<Highlighter> {
   if (!highlighterInstance) {
     highlighterInstance = await createHighlighter({
-      themes: ["vitesse-light", "vitesse-dark"],
+      themes: ["github-light-default", "vitesse-dark"],
       langs: [
         "javascript",
         "typescript",
@@ -202,7 +202,8 @@ function createRenderOptions() {
           })
           .join("");
 
-        return `<table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+        // tabindex: the table scrolls horizontally, so keyboard users must be able to focus it
+        return `<table tabindex="0"><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table>`;
       },
 
       // Render hyperlinks with proper attributes
@@ -282,7 +283,8 @@ async function prerenderCodeBlocks(
           const html = highlighter.codeToHtml(codeBlock.code, {
             lang: codeBlock.language,
             themes: {
-              light: "vitesse-light",
+              // vitesse-light fails WCAG AA contrast on white (down to 2.3:1)
+              light: "github-light-default",
               dark: "vitesse-dark",
             },
           });

@@ -116,7 +116,7 @@ export const fr = {
   seo: {
     defaultTitle: "Agado Dev - Kevin Pennarun",
     defaultDescription:
-      "Portfolio et blog de Kevin Pennarun - Développeur web passionné",
+      "Kevin Pennarun, ingénieur logiciel et architecte systèmes : études de cas mesurées, parcours et articles techniques.",
   },
 
   // Aria labels

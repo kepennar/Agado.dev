@@ -118,7 +118,7 @@ export const en: Translations = {
   seo: {
     defaultTitle: "Agado Dev - Kevin Pennarun",
     defaultDescription:
-      "Portfolio and blog by Kevin Pennarun - Passionate web developer",
+      "Kevin Pennarun, software engineer and systems architect: measured case studies, career and technical articles.",
   },
 
   // Aria labels
