@@ -11,7 +11,7 @@ test.describe("SEO features for Agado.dev", () => {
     await expect(page).toHaveTitle("Agado Dev - Kevin Pennarun");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      /Portfolio et blog de Kevin Pennarun/,
+      /ingénieur logiciel et architecte systèmes/,
     );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
@@ -23,7 +23,7 @@ test.describe("SEO features for Agado.dev", () => {
     );
     await expect(
       page.locator('meta[property="og:description"]'),
-    ).toHaveAttribute("content", /Portfolio et blog de Kevin Pennarun/);
+    ).toHaveAttribute("content", /ingénieur logiciel et architecte systèmes/);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
       "summary_large_image",
@@ -32,6 +32,21 @@ test.describe("SEO features for Agado.dev", () => {
       "content",
       "Agado Dev - Kevin Pennarun",
     );
+  });
+
+  test("Share preview image exists", async ({ page, request }) => {
+    await page.goto("/");
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      image!,
+    );
+    // Absolute URL points at production: check the same path on the local server
+    const response = await request.get(new URL(image!).pathname);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toBe("image/png");
   });
 
   test("Sitemap is available and up-to-date", async ({ page, request }) => {

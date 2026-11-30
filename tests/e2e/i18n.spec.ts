@@ -79,6 +79,32 @@ test.describe("Internationalization (i18n)", () => {
     await context.close();
   });
 
+  test("Explicit English URL keeps its language and anchor", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: "fr-FR" });
+    await context.addCookies([{ name: "locale", value: "fr", url: baseUrl }]);
+    const page = await context.newPage();
+
+    await page.goto("/en#case-studies");
+
+    await expect(page).toHaveURL(/\/en#case-studies$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    await context.close();
+  });
+
+  test("Root redirect to English keeps the anchor", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "en-US" });
+    const page = await context.newPage();
+
+    await page.goto("/#case-studies");
+
+    await expect(page).toHaveURL(/\/en#case-studies$/);
+
+    await context.close();
+  });
+
   test("Language preference persists across sessions", async ({ browser }) => {
     const firstContext = await browser.newContext({ locale: "fr-FR" });
     const firstPage = await firstContext.newPage();

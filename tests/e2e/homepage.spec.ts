@@ -74,3 +74,17 @@ test.describe("Homepage layout, navigation, and main content", () => {
     ).toBeVisible();
   });
 });
+
+test.describe("Homepage without JavaScript", () => {
+  test.use({ locale: "fr-FR", javaScriptEnabled: false });
+
+  test("Every section stays visible", async ({ page }) => {
+    await page.goto("/");
+    const sections = page.locator(".animate-section");
+    await expect(sections).not.toHaveCount(0);
+    // toBeVisible ignores opacity, so check it directly
+    for (const section of await sections.all()) {
+      await expect(section).toHaveCSS("opacity", "1");
+    }
+  });
+});
